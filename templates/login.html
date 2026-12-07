@@ -63,6 +63,8 @@
 </head>
 
 <body>
+    {% if error %}<p class="mensagem-erro" style="color:#c0392b;font-weight:bold;">{{ error }}</p>{% endif %}
+    {% with mensagens = get_flashed_messages() %}{% for m in mensagens %}<p class="mensagem" style="color:#2c7a4b;font-weight:bold;">{{ m }}</p>{% endfor %}{% endwith %}
     <h2>Login</h2>
     <form method="POST" action="{{ url_for('login') }}">
         <label for="username">Usuário:</label>

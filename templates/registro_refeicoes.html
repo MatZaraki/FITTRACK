@@ -39,7 +39,9 @@
 
 <body>
     <h1>Registrar Refeições</h1>
-    <form method="POST" action="{{ url_for('registro_refeicoes', username=username) }}">
+    <p><a href="{{ url_for('dashboard') }}">Voltar ao painel</a></p>
+    {% with mensagens = get_flashed_messages() %}{% for m in mensagens %}<p class="mensagem" style="color:#2c7a4b;font-weight:bold;">{{ m }}</p>{% endfor %}{% endwith %}
+    <form method="POST" action="{{ url_for('registro_refeicoes') }}">
         <label for="refeicao">Refeição:</label>
         <input type="text" name="refeicao" required>
 
