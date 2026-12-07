@@ -1,6 +1,5 @@
-import pytest
-
 import app as fittrack
+import pytest
 
 
 @pytest.fixture
