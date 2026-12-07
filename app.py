@@ -8,9 +8,22 @@ Os dados ficam em memória: ao reiniciar o servidor, tudo é apagado.
 
 import os
 import secrets
+import subprocess
+import sys
 from functools import wraps
+from pathlib import Path
 
-from flask import Flask, flash, redirect, render_template, request, session, url_for
+try:
+    from flask import Flask, flash, redirect, render_template, request, session, url_for
+except ImportError:
+    if __name__ != "__main__":
+        raise
+    # Rodando pelo botão ▶️ do VS Code sem o Flask: instala e reinicia o app.
+    print("Instalando o Flask (só na primeira vez)...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-r",
+                           str(Path(__file__).resolve().parent / "requirements.txt")])
+    sys.exit(subprocess.call([sys.executable, *sys.argv]))
+
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
@@ -242,4 +255,11 @@ def feedback():
 
 
 if __name__ == "__main__":
+    import threading
+    import webbrowser
+
+    endereco = "http://127.0.0.1:5000"
+    print(f"\nFITTRACK rodando em {endereco}  (para fechar: Ctrl+C aqui no terminal)\n")
+    if os.environ.get("WERKZEUG_RUN_MAIN") != "true":  # evita abrir duas abas no modo debug
+        threading.Timer(1.5, webbrowser.open, args=[endereco]).start()
     app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

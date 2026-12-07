@@ -17,16 +17,18 @@ Python 3 · Flask · Jinja2 · HTML/CSS/JavaScript
 
 ## Como rodar
 
+**No VS Code:** abra o `app.py` e clique no botão ▶️. Na primeira vez ele instala o Flask; depois o navegador abre sozinho em http://127.0.0.1:5000.
+
+**No Windows:** dê dois cliques em `Abrir FITTRACK.bat`, ou aperte **Ctrl+Shift+B** no VS Code com esta pasta aberta.
+
+**Manualmente:**
+
 ```bash
-git clone https://github.com/MatZaraki/FITTRACK.git
-cd FITTRACK
-python -m venv .venv
-# Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
 ```
 
-Abra http://127.0.0.1:5000 no navegador.
+Para fechar, aperte **Ctrl+C** no terminal.
 
 ### Configuração (opcional)
 
