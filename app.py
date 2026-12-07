@@ -1,4 +1,7 @@
+import os
+
 from flask import Flask, render_template, request, redirect, url_for
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
@@ -107,7 +110,7 @@ def cadastro():
         }
 
         # Adicione o novo usuário aos dados simulados
-        users[username] = {"password": password, "name": username}
+        users[username] = {"password": generate_password_hash(password), "name": username}
 
         return redirect(url_for("login"))
 
@@ -122,7 +125,7 @@ def login():
         username = request.form.get("username")
         password = request.form.get("password")
 
-        if username in users and users[username]["password"] == password:
+        if username in users and check_password_hash(users[username]["password"], password):
             authenticated_users.add(username)
             return redirect(url_for("dashboard", username=username))
         else:
@@ -261,4 +264,4 @@ def feedback():
     return render_template('feedback.html')
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
