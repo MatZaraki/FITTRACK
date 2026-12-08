@@ -1,5 +1,7 @@
 # FITTRACK
 
+[![Testes](https://github.com/MatZaraki/FITTRACK/actions/workflows/testes.yml/badge.svg)](https://github.com/MatZaraki/FITTRACK/actions/workflows/testes.yml) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-framework-555?logo=flask&logoColor=white) [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green.svg)](LICENSE)
+
 Aplicativo web de acompanhamento de saúde feito com **Python + Flask**.
 
 ## Funcionalidades
@@ -57,3 +59,7 @@ FITTRACK/
 ## Limitações conhecidas
 
 Os dados ficam só na memória: ao reiniciar o servidor, usuários e registros são apagados. O próximo passo natural é guardar tudo num banco de dados (SQLite, por exemplo).
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
