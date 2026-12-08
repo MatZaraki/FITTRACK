@@ -1,6 +1,6 @@
 # FITTRACK
 
-[![Testes](https://github.com/MatZaraki/FITTRACK/actions/workflows/testes.yml/badge.svg)](https://github.com/MatZaraki/FITTRACK/actions/workflows/testes.yml) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white) [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green.svg)](LICENSE)
+[![Testes](https://github.com/MatZaraki/FITTRACK/actions/workflows/testes.yml/badge.svg)](https://github.com/MatZaraki/FITTRACK/actions/workflows/testes.yml) ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-3BABC3?logo=flask&logoColor=white) [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green.svg)](LICENSE)
 
 Aplicativo web de acompanhamento de saúde feito com **Python + Flask**.
 
